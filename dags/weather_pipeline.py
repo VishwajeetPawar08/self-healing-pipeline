@@ -2,7 +2,9 @@ import json
 
 import pandas as pd
 import requests
+from datetime import timedelta
 from airflow.sdk import dag, task
+from failure_report import save_failure_report
 
 DATA = "/opt/airflow/data"
 CITIES = {
@@ -12,7 +14,15 @@ CITIES = {
 }
 
 
-@dag(schedule=None, catchup=False)
+@dag(
+    schedule=None,
+    catchup=False,
+    default_args={
+        "retries": 2,
+        "retry_delay": timedelta(seconds=10),
+        "on_failure_callback": save_failure_report,
+    },
+)
 def weather_pipeline():
 
     @task
