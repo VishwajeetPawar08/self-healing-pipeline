@@ -15,7 +15,7 @@ CITIES = {
 
 
 @dag(
-    schedule=None,
+    schedule="@daily",
     catchup=False,
     default_args={
         "retries": 2,
