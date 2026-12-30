@@ -1,0 +1,7 @@
+[
+  {"id": 1, "error": "KeyError: 'temp_2m'", "cause": "Wrong column name in code", "action": "fix_code"},
+  {"id": 2, "error": "ConnectionError: service not known", "cause": "Wrong web address in code", "action": "fix_code"},
+  {"id": 3, "error": "enough_rows and complete_days failed", "cause": "Hours missing from Silver", "action": "rerun_silver"},
+  {"id": 4, "error": "no_rejected_rows failed: 3 rejected rows", "cause": "Bad values in Cork_bad.csv", "action": "remove_bad_file"},
+  {"id": 5, "error": "normal_temperatures failed: 1 day", "cause": "Fahrenheit values in Cork_fahrenheit.csv", "action": "remove_bad_file_and_rows"}
+]
