@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 from diagnose import Diagnosis, client
-from tools import read_code, show_data
+from tools import check_host, read_code, recent_changes, show_data
 
 MODEL = "gemini-3.6-flash"
 
@@ -18,7 +18,7 @@ Give the cause, the evidence, and the exact old line and new line if code must c
 
 Failure report:
 {report}""",
-    config={"tools": [read_code, show_data]},
+        config={"tools": [read_code, show_data, recent_changes, check_host]},
 ).text
 print("\nFindings:\n", notes)
 
